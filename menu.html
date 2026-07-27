@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dough Re Mi Bakery | Pastry Menu</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- Luxury Bakery Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="preloader-content">
+            <div class="preloader-logo-ring">
+                <div class="ring-glow-outer"></div>
+                <div class="ring-glow-inner"></div>
+                <div class="preloader-logo-wrapper">
+                    <img src="748930819_1012045171616108_8997880501729908788_n.jpg" alt="Dough Re Mi Bakery Logo"
+                        id="preloaderLogo">
+                </div>
+                <span class="preloader-icon-badge">🥐</span>
+            </div>
+
+            <!-- Animated Bounce Title -->
+            <div class="preloader-title bounce-title"
+                style="font-size: 2.2rem; font-weight: 900; letter-spacing: 3px; text-transform: uppercase;">
+                <span class="b-letter">D</span><span class="b-letter">o</span><span class="b-letter">u</span><span
+                    class="b-letter">g</span><span class="b-letter">h</span><span class="highlight"><span
+                        class="b-letter">R</span><span class="b-letter">e</span><span class="b-letter">M</span><span
+                        class="b-letter">i</span></span>
+            </div>
+            <div class="preloader-subtitle" id="preloaderStatusText"
+                style="font-size: 0.85rem; letter-spacing: 2px; color: var(--text-muted); margin-top: 6px;">Loading
+                Bakery Menu...</div>
+
+            <!-- Progress Bar Track -->
+            <div class="preloader-progress-wrapper">
+                <div class="preloader-progress-track">
+                    <div class="preloader-progress-bar" id="preloaderBar"></div>
+                </div>
+                <div class="preloader-percentage" id="preloaderPercent">0%</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Ambient falling leaves -->
+    <div class="leaves-container" id="leaves"></div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html#home" class="logo-container">
+            <img src="748930819_1012045171616108_8997880501729908788_n.jpg" alt="Logo" class="nav-logo-img"
+                id="navLogo">
+            <div class="logo-text">Dough<span>ReMi</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="menu.html" class="active" style="color: var(--accent);">Menu</a></li>
+            <li><a href="#cart" id="cartLink">Cart (0)</a></li>
+        </ul>
+        <a href="#cart" class="nav-cta" id="cartBtn">🛒 Cart (0)</a>
+    </nav>
+
+    <!-- Infinite Kinetic Marquee Banner (Video Style) -->
+    <div class="kinetic-marquee-container" style="margin-top: 100px;">
+        <div class="kinetic-marquee-track">
+            <div class="marquee-item"><span>DOUGH RE MI BAKERY</span> <span class="dot">•</span> <span
+                    class="outline">FRESHLY BAKED SELECTION</span> <span class="dot">•</span> <span>100% ORGANIC
+                    GRAINS</span> <span class="dot">•</span> <span class="outline">OVEN FRESH</span> <span
+                    class="dot">•</span></div>
+            <div class="marquee-item"><span>DOUGH RE MI BAKERY</span> <span class="dot">•</span> <span
+                    class="outline">FRESHLY BAKED SELECTION</span> <span class="dot">•</span> <span>100% ORGANIC
+                    GRAINS</span> <span class="dot">•</span> <span class="outline">OVEN FRESH</span> <span
+                    class="dot">•</span></div>
+        </div>
+    </div>
+
+    <!-- Experience / Showcase Section (The main menu) -->
+    <section id="menu-showcase" class="section showcase-section" style="padding-top: 80px; min-height: 90vh;">
+        <div class="bg-text-wrapper">
+            <h1 class="outline-text">MENU</h1>
+        </div>
+        <div class="section-header">
+            <span class="badge">✨ Freshly Baked Selection</span>
+            <h2 class="section-title">Order Your <span>Pastries</span></h2>
+            <p style="color: var(--text-muted); max-width: 600px; margin: 15px auto 0 auto; font-size: 1.05rem;">Select
+                your preferred premium freshly-baked pastries below to add them to your reservation cart.</p>
+        </div>
+
+        <!-- Search & Category Filter Controls -->
+        <div
+            style="display: flex; gap: 15px; justify-content: center; align-items: center; flex-wrap: wrap; margin-bottom: 45px; z-index: 10; position: relative;">
+            <input type="text" id="menuSearchInput" placeholder="🔍 Search pastries..." oninput="filterMenuItems()"
+                style="background: rgba(48, 28, 17, 0.85); border: 1px solid var(--border-glass); padding: 12px 24px; border-radius: 30px; color: white; outline: none; width: 280px; font-size: 0.95rem; backdrop-filter: blur(10px);">
+            <button class="filter-tab-btn active" onclick="filterCategory('all', this)">All Pastries</button>
+            <button class="filter-tab-btn" onclick="filterCategory('muffin', this)">🧁 Muffins</button>
+            <button class="filter-tab-btn" onclick="filterCategory('loaf', this)">🍞 Loaf Breads</button>
+            <button class="filter-tab-btn" onclick="filterCategory('cookie', this)">🍪 Cookies</button>
+        </div>
+
+        <div class="showcase-grid" id="menuShowcaseGrid">
+            <!-- Card 1: Cheese Muffin -->
+            <div class="showcase-card" data-category="muffin" data-name="cheese muffin">
+                <span class="card-badge-overlay">🔥 BESTSELLER</span>
+                <div class="card-img-wrapper">
+                    <img src="751751740_1371799241802901_2433172683683454848_n.jpg" alt="Cheese Muffin"
+                        class="card-img">
+                </div>
+                <div class="card-info">
+                    <span class="card-tag">Fresh Muffin</span>
+                    <div class="card-rating">⭐⭐⭐⭐⭐ 4.9 (240+)</div>
+                    <h3>Cheese Muffin</h3>
+                    <p>Light, fluffy bakery muffin packed with premium cheddar cheese, baked to a beautiful golden
+                        crust.</p>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; width: 100%;">
+                        <span style="font-weight: 800; color: var(--accent); font-size: 1.3rem;">₱35</span>
+                        <button class="add-to-cart-btn" data-name="Cheese Muffin" data-price="35">Add to Cart
+                            🛒</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Chocolate Banana Bread -->
+            <div class="showcase-card" data-category="loaf" data-name="chocolate banana bread">
+                <span class="card-badge-overlay">✨ CHEF SPECIAL</span>
+                <div class="card-img-wrapper">
+                    <img src="753336836_2213716952793886_3341495422125572258_n.jpg" alt="Chocolate Banana Bread"
+                        class="card-img">
+                </div>
+                <div class="card-info">
+                    <span class="card-tag">Baked Loaf</span>
+                    <div class="card-rating">⭐⭐⭐⭐⭐ 4.9 (180+)</div>
+                    <h3>Chocolate Banana Bread</h3>
+                    <p>Moist, rich cocoa banana bread loaf with dark chocolate chips and organic bananas.</p>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; width: 100%;">
+                        <span style="font-weight: 800; color: var(--accent); font-size: 1.3rem;">₱40</span>
+                        <button class="add-to-cart-btn" data-name="Chocolate Banana Bread" data-price="40">Add to Cart
+                            🛒</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Cookies -->
+            <div class="showcase-card" data-category="cookie" data-name="cookies">
+                <span class="card-badge-overlay">⭐ TOP RATED</span>
+                <div class="card-img-wrapper">
+                    <video autoplay loop muted playsinline poster="videoframe_5208.png" class="card-img">
+                        <source src="cookie_video.mp4" type="video/mp4">
+                        <img src="videoframe_5208.png" alt="Cookies" class="card-img">
+                    </video>
+                </div>
+                <div class="card-info">
+                    <span class="card-tag">Sweet Treat</span>
+                    <div class="card-rating">⭐⭐⭐⭐⭐ 5.0 (310+)</div>
+                    <h3>Cookies</h3>
+                    <p>Gourmet chocolate chip cookies baked fresh daily, crispy outer ring with a soft gooey center.</p>
+                    <div
+                        style="display: flex; justify-content: space-between; align-items: center; margin-top: 15px; width: 100%;">
+                        <span style="font-weight: 800; color: var(--accent); font-size: 1.3rem;">₱40</span>
+                        <button class="add-to-cart-btn" data-name="Cookies" data-price="40">Add to Cart 🛒</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Shopping Cart Drawer -->
+    <div class="cart-drawer" id="cartDrawer">
+        <div class="cart-drawer-header">
+            <h3>Your Bakery Cart</h3>
+            <button class="cart-close-btn" id="cartCloseBtn">&times;</button>
+        </div>
+        <div class="cart-drawer-items" id="cartDrawerItems">
+            <p style="color: var(--text-muted); text-align: center; margin-top: 40px;">Your cart is empty.</p>
+        </div>
+        <div class="cart-drawer-footer">
+            <div class="cart-total">
+                <span>Total:</span>
+                <span id="cartTotalVal">₱0</span>
+            </div>
+            <button class="proceed-btn" id="proceedCheckoutBtn" onclick="animateProceedCheckout(this)">
+                <span class="default-content">
+                    <span class="cart-icon-container">
+                        <span class="box-shape"></span>
+                        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                            stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <circle cx="9" cy="21" r="1.5"></circle>
+                            <circle cx="19" cy="21" r="1.5"></circle>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+                        </svg>
+                    </span>
+                    <span class="text-label">Proceed to Checkout</span>
+                </span>
+                <span class="added-content">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="20 6 9 17 4 12"></polyline>
+                    </svg>
+                    <span>Proceeding...</span>
+                </span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Checkout Modal -->
+    <div class="modal-overlay" id="checkoutModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Bakery Checkout</h3>
+                <button class="modal-close" onclick="closeCheckoutModal()">&times;</button>
+            </div>
+            <form class="checkout-form" id="checkoutForm" onsubmit="submitOrder(event)">
+                <div class="form-group">
+                    <label for="customerName">Full Name</label>
+                    <input type="text" id="customerName" placeholder="Enter your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="customerSection">Section</label>
+                    <input type="text" id="customerSection" placeholder="Enter your section" required>
+                </div>
+                <div id="checkoutSummary"
+                    style="margin-top: 15px; border-top: 1px solid var(--border-glass); padding-top: 15px;">
+                    <!-- Dynamically populated summary -->
+                </div>
+                <button type="submit" class="btn primary" style="width: 100%; border: none; margin-top: 10px;">Confirm &
+                    Place Order</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Success Receipt Modal -->
+    <div class="modal-overlay" id="successModal">
+        <div class="modal-content" style="max-width: 550px;">
+            <div class="modal-header">
+                <h3>Order Placed! 🥖</h3>
+                <button class="modal-close" onclick="closeSuccessModal()">&times;</button>
+            </div>
+            <p>Your bakery order has been processed successfully. Below is your official receipt:</p>
+            <div class="success-receipt" id="successReceiptContent">
+                <!-- Dynamically populated receipt -->
+            </div>
+            <button class="btn primary"
+                style="width: 100%; border: none; margin-top: 15px; border-radius: 30px; cursor: pointer;"
+                onclick="closeSuccessModal()">Close</button>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a href="index.html#home" class="logo-container">
+                    <img src="748930819_1012045171616108_8997880501729908788_n.jpg" alt="Logo" class="nav-logo-img"
+                        id="footerLogo">
+                    <div class="logo-text">Dough<span>ReMi</span></div>
+                </a>
+                <p>An artisanal bakery dedicated to offering premium hand-baked sourdoughs, muffins, banana breads, and
+                    luxury cookies.</p>
+                <div class="footer-social-links" style="margin-top: 16px;">
+                    <a href="https://web.facebook.com/aezeljamaica.manansala#" target="_blank" rel="noopener noreferrer"
+                        class="social-btn facebook-btn">
+                        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                            <path
+                                d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z" />
+                        </svg>
+                        <span>Follow on Facebook</span>
+                    </a>
+                </div>
+            </div>
+            <div class="footer-links">
+                <h4>Explore</h4>
+                <ul>
+                    <li><a href="index.html#home">Home</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                </ul>
+            </div>
+            <div class="footer-links">
+                <h4>Contact Us</h4>
+                <ul>
+                    <li style="color: var(--text-muted);">Melody Lane, Sweet Crust District</li>
+                    <li><a href="mailto:hello@doughremibakery.com">hello@doughremibakery.com</a></li>
+                    <li><a href="tel:+1234567890">+1 (234) 567-890</a></li>
+                    <li><a href="https://web.facebook.com/aezeljamaica.manansala#" target="_blank"
+                            rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">Facebook Page</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Dough Re Mi Bakery. All rights reserved.</p>
+            <p>Baking fresh melodies with high-quality organic ingredients</p>
+        </div>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+
+</html>

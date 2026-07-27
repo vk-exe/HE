@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dough Re Mi Bakery | Admin Receipts Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;0,900;1,600;1,700;1,800&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@400;600;700;800;900&family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet">
+    <style>
+        /* Extra styles specific to Admin Page to lock view */
+        .auth-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            background: linear-gradient(135deg, #050816 0%, #0b0f21 100%);
+            z-index: 30000;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .auth-card {
+            background: rgba(11, 15, 33, 0.75);
+            border: 1px solid var(--border-glass);
+            padding: 40px;
+            border-radius: 24px;
+            text-align: center;
+            max-width: 420px;
+            width: 90%;
+            backdrop-filter: blur(20px);
+            box-shadow: 0 30px 60px rgba(0, 229, 255, 0.1);
+        }
+
+        .auth-card h2 {
+            margin-bottom: 10px;
+            color: var(--text-light);
+            font-size: 1.8rem;
+        }
+
+        .auth-card p {
+            color: var(--text-muted);
+            margin-bottom: 25px;
+            font-size: 0.9rem;
+        }
+
+        .auth-card input {
+            width: 100%;
+            background: rgba(5, 8, 22, 0.9);
+            border: 1px solid var(--border-glass);
+            border-radius: 8px;
+            padding: 14px;
+            color: var(--text-light);
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .auth-card input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 10px var(--accent-glow);
+        }
+
+        .error-msg {
+            color: #ff4d4d;
+            font-size: 0.85rem;
+            margin-top: -10px;
+            margin-bottom: 15px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- Ambient falling leaves -->
+    <div class="leaves-container" id="leaves"></div>
+
+    <!-- Admin Authentication Shield -->
+    <div class="auth-overlay" id="authOverlay">
+        <div class="auth-card">
+            <div
+                style="width: 80px; height: 80px; margin: 0 auto 20px auto; border-radius: 50%; overflow: hidden; border: 2px solid var(--accent);">
+                <img src="748930819_1012045171616108_8997880501729908788_n.jpg" alt="Logo"
+                    style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+            <h2>Admin Access</h2>
+            <p>Please enter password to view customer orders & receipts.</p>
+            <form id="authForm" onsubmit="authenticateAdmin(event)">
+                <input type="password" id="adminPassword" placeholder="••••••••" required>
+                <div class="error-msg" id="errorMsg">Incorrect password! Please try again.</div>
+                <button type="submit" class="btn primary" style="width: 100%; border: none;">Unlock Dashboard</button>
+            </form>
+            <a href="index.html#home"
+                style="display: inline-block; margin-top: 20px; color: var(--text-muted); text-decoration: none; font-size: 0.85rem; font-weight: 600; transition: var(--transition);"
+                onmouseover="this.style.color='var(--accent)'" onmouseout="this.style.color='var(--text-muted)'">← Back
+                to Main Website</a>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar" id="navbar">
+        <a href="index.html#home" class="logo-container">
+            <img src="748930819_1012045171616108_8997880501729908788_n.jpg" alt="Logo" class="nav-logo-img">
+            <div class="logo-text">Dough<span>ReMi</span></div>
+        </a>
+        <ul class="nav-links">
+            <li><a href="index.html#home">Home</a></li>
+            <li><a href="menu.html">Menu</a></li>
+            <li><a href="admin.html" class="active" style="color: var(--accent);">Admin</a></li>
+        </ul>
+        <div style="display: flex; gap: 12px; align-items: center;">
+            <a href="index.html#home" class="btn secondary"
+                style="padding: 8px 18px; font-size: 0.85rem; border-radius: 30px; text-decoration: none; color: var(--text-light); border: 1px solid var(--border-glass);">←
+                Back to Store</a>
+            <button class="nav-cta" onclick="logoutAdmin()"
+                style="border: 1px solid rgba(255, 77, 77, 0.4); background: rgba(255, 77, 77, 0.1); color: #ff4d4d; cursor: pointer; border-radius: 30px; font-weight: 700; padding: 8px 20px;">Logout</button>
+        </div>
+    </nav>
+
+    <!-- Admin Dashboard Container -->
+    <div class="admin-container">
+        <div class="admin-header-row">
+            <div>
+                <a href="index.html#home"
+                    style="display: inline-flex; align-items: center; gap: 6px; color: var(--accent); text-decoration: none; font-weight: 700; font-size: 0.9rem; margin-bottom: 12px; transition: var(--transition);"
+                    onmouseover="this.style.transform='translateX(-4px)'"
+                    onmouseout="this.style.transform='translateX(0)'">
+                    ← Back to Bakery Store
+                </a>
+                <br>
+                <span class="badge">🔒 SECURE CONTROL PANEL</span>
+                <h1 style="font-size: 2.5rem; font-weight: 800; color: var(--text-light);">Order & Receipt <span
+                        style="color: var(--accent);">Logs</span></h1>
+            </div>
+            <div style="display: flex; gap: 15px; align-items: center; flex-wrap: wrap;">
+                <input type="text" id="adminSearch" class="admin-search" placeholder="Search by name or section..."
+                    oninput="renderReceipts()">
+                <button class="btn secondary"
+                    style="padding: 10px 20px; font-size: 0.9rem; border: 1px solid var(--accent); color: var(--accent);"
+                    onclick="printAllReceipts()">🖨️ Print All Receipts</button>
+                <button class="btn primary" style="padding: 10px 24px; font-size: 0.9rem;"
+                    onclick="clearAllOrders()">Clear All</button>
+            </div>
+        </div>
+
+        <!-- Dashboard Statistics Section -->
+        <div
+            style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin-bottom: 40px;">
+            <!-- Total Sales -->
+            <div
+                style="background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 16px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.03); display: flex; align-items: center; gap: 20px; border-left: 6px solid var(--primary); transition: var(--transition);">
+                <div
+                    style="width: 55px; height: 55px; border-radius: 50%; background: rgba(45, 106, 79, 0.08); display: flex; justify-content: center; align-items: center; font-size: 1.6rem; color: var(--primary);">
+                    ₱
+                </div>
+                <div>
+                    <div
+                        style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                        Total Revenue</div>
+                    <div id="statTotalSales"
+                        style="font-size: 1.8rem; font-weight: 800; color: var(--text-light); margin-top: 2px;">₱0</div>
+                </div>
+            </div>
+
+            <!-- Total Bookings -->
+            <div
+                style="background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 16px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.03); display: flex; align-items: center; gap: 20px; border-left: 6px solid var(--accent); transition: var(--transition);">
+                <div
+                    style="width: 55px; height: 55px; border-radius: 50%; background: rgba(140, 90, 60, 0.08); display: flex; justify-content: center; align-items: center; font-size: 1.6rem; color: var(--accent);">
+                    📋
+                </div>
+                <div>
+                    <div
+                        style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                        Total Orders</div>
+                    <div id="statTotalOrders"
+                        style="font-size: 1.8rem; font-weight: 800; color: var(--text-light); margin-top: 2px;">0</div>
+                </div>
+            </div>
+
+            <!-- Most Active Section -->
+            <div
+                style="background: var(--bg-card); border: 1px solid var(--border-glass); border-radius: 16px; padding: 25px; box-shadow: 0 10px 25px rgba(0,0,0,0.03); display: flex; align-items: center; gap: 20px; border-left: 6px solid #52b788; transition: var(--transition);">
+                <div
+                    style="width: 55px; height: 55px; border-radius: 50%; background: rgba(82, 183, 136, 0.08); display: flex; justify-content: center; align-items: center; font-size: 1.6rem; color: #52b788;">
+                    🏫
+                </div>
+                <div>
+                    <div
+                        style="font-size: 0.8rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: 1px;">
+                        Most Active Section</div>
+                    <div id="statTopSection"
+                        style="font-size: 1.3rem; font-weight: 800; color: var(--text-light); margin-top: 2px; word-break: break-all;">
+                        No data yet</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Receipts grid -->
+        <div class="receipt-grid" id="receiptGrid">
+            <!-- Dynamically populated orders -->
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-about">
+                <a href="index.html#home" class="logo-container">
+                    <img src="748930819_1012045171616108_8997880501729908788_n.jpg" alt="Logo" class="nav-logo-img">
+                    <div class="logo-text">Dough<span>ReMi</span></div>
+                </a>
+                <p style="color: rgba(255,255,255,0.7);">An artisanal bakery dedicated to offering premium hand-baked
+                    sourdoughs, muffins, banana breads, and luxury cookies.</p>
+            </div>
+            <div class="footer-links">
+                <h4 style="color: white;">Explore</h4>
+                <ul>
+                    <li><a href="index.html#home" style="color: rgba(255,255,255,0.7);">Home</a></li>
+                    <li><a href="menu.html" style="color: rgba(255,255,255,0.7);">Menu Page</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p style="color: rgba(255,255,255,0.5);">&copy; 2026 Dough Re Mi Bakery Admin Panel. All rights reserved.
+            </p>
+        </div>
+    </footer>
+
+    <!-- Admin Logic Script -->
+    <script>
+        // Check if admin is already authenticated
+        if (sessionStorage.getItem('sylvan_admin_authenticated') === 'true') {
+            document.getElementById('authOverlay').style.display = 'none';
+        }
+
+        // Ambient Leaf Generator
+        const leavesContainer = document.getElementById('leaves');
+        function createLeaves() {
+            const leafCount = 25;
+            for (let i = 0; i < leafCount; i++) {
+                const leaf = document.createElement('div');
+                leaf.classList.add('leaf');
+                const size = Math.random() * 8 + 6;
+                leaf.style.width = `${size}px`;
+                leaf.style.height = `${size}px`;
+                leaf.style.left = `${Math.random() * 100}vw`;
+                leaf.style.top = `${Math.random() * -10}vh`;
+                leaf.style.opacity = Math.random() * 0.4 + 0.2;
+                const duration = Math.random() * 12 + 8;
+                const delay = Math.random() * -15;
+
+                leaf.animate([
+                    { transform: 'translateY(0) rotate(0deg) translateX(0)', opacity: leaf.style.opacity },
+                    { transform: `translateY(110vh) rotate(${Math.random() * 720}deg) translateX(${Math.random() * 100 - 50}px)`, opacity: 0 }
+                ], {
+                    duration: duration * 1000,
+                    delay: delay * 1000,
+                    iterations: Infinity,
+                    easing: 'linear'
+                });
+                leavesContainer.appendChild(leaf);
+            }
+        }
+        createLeaves();
+
+        // Navbar Scroll Styling
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Authentication handler (Admin password is 'HE/ICT Collaboration')
+        function authenticateAdmin(event) {
+            event.preventDefault();
+            const passwordInput = document.getElementById('adminPassword').value;
+            const errorMsg = document.getElementById('errorMsg');
+
+            if (passwordInput === 'HE/ICT') {
+                sessionStorage.setItem('sylvan_admin_authenticated', 'true');
+                document.getElementById('authOverlay').style.opacity = '0';
+                setTimeout(() => {
+                    document.getElementById('authOverlay').style.display = 'none';
+                }, 500);
+                renderReceipts();
+            } else {
+                errorMsg.style.display = 'block';
+                document.getElementById('adminPassword').value = '';
+            }
+        }
+
+        // Logout Admin
+        function logoutAdmin() {
+            sessionStorage.removeItem('sylvan_admin_authenticated');
+            window.location.reload();
+        }
+
+        // Render Receipts function
+        function renderReceipts() {
+            const receiptGrid = document.getElementById('receiptGrid');
+            if (!receiptGrid) return;
+
+            const searchQuery = document.getElementById('adminSearch').value.toLowerCase().trim();
+            const orders = JSON.parse(localStorage.getItem('sylvan_orders') || '[]');
+
+            // Update stats indicators dynamically
+            const totalSales = orders.reduce((sum, o) => sum + o.total, 0);
+            const totalOrders = orders.length;
+
+            // Find top section
+            const sections = {};
+            orders.forEach(o => {
+                if (o.section) {
+                    const sec = o.section.trim();
+                    sections[sec] = (sections[sec] || 0) + 1;
+                }
+            });
+            let topSection = "No data yet";
+            let maxCount = 0;
+            for (const sec in sections) {
+                if (sections[sec] > maxCount) {
+                    maxCount = sections[sec];
+                    topSection = sec;
+                }
+            }
+            if (maxCount > 0) {
+                topSection = `${topSection} (${maxCount} bookings)`;
+            }
+
+            document.getElementById('statTotalSales').textContent = `₱${totalSales.toLocaleString()}`;
+            document.getElementById('statTotalOrders').textContent = totalOrders;
+            document.getElementById('statTopSection').textContent = topSection;
+
+            // Filter orders based on search query
+            const filteredOrders = orders.filter(order =>
+                order.name.toLowerCase().includes(searchQuery) ||
+                order.section.toLowerCase().includes(searchQuery) ||
+                order.id.toLowerCase().includes(searchQuery)
+            );
+
+            if (filteredOrders.length === 0) {
+                receiptGrid.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 60px 20px; border: 1px dashed var(--border-glass); border-radius: 20px; background: rgba(27, 67, 50, 0.03);">
+                        <p style="color: var(--text-muted); font-size: 1.1rem;">No orders found.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            // Populate cards (newest orders first)
+            receiptGrid.innerHTML = filteredOrders.map((order, index) => {
+                const actualIndex = orders.findIndex(o => o.id === order.id);
+                return `
+                    <div class="receipt-card" style="background: var(--bg-card);">
+                        <div class="receipt-header">
+                            <div class="receipt-meta">
+                                <span>Ref: ${order.id}</span>
+                                <span>${order.date}</span>
+                            </div>
+                            <div class="receipt-customer" style="color: var(--text-light);">
+                                Customer: <span style="color: var(--accent);">${order.name}</span>
+                            </div>
+                            <div style="font-size: 0.9rem; color: var(--text-muted); margin-top: 4px;">
+                                Section: <strong style="color: var(--text-light);">${order.section}</strong>
+                            </div>
+                        </div>
+                        <div class="receipt-items">
+                            ${order.items.map(item => `
+                                <div class="receipt-item-row" style="color: var(--text-muted);">
+                                    <span>${item.name} (x${item.quantity})</span>
+                                    <span>₱${(item.price * item.quantity).toLocaleString()}</span>
+                                </div>
+                            `).join('')}
+                            <div class="receipt-item-row total-row" style="color: var(--text-light); border-top: 1px solid var(--border-glass);">
+                                <span>Total:</span>
+                                <span style="color: var(--accent);">₱${order.total.toLocaleString()}</span>
+                            </div>
+                        </div>
+                        <div class="receipt-actions" style="display: flex; gap: 10px;">
+                            <button class="btn-sm secondary" style="background: rgba(0, 229, 255, 0.15); color: var(--primary); border: 1px solid var(--border-glass); cursor: pointer;" onclick="printSingleReceipt('${order.id}')">🖨️ Print Receipt</button>
+                            <button class="btn-sm danger" onclick="deleteOrder(${actualIndex})">Delete Receipt</button>
+                        </div>
+                    </div>
+                `;
+            }).reverse().join('');
+        }
+
+        // Print Single Receipt from Admin Panel
+        function printSingleReceipt(orderId) {
+            const orders = JSON.parse(localStorage.getItem('sylvan_orders') || '[]');
+            const order = orders.find(o => o.id === orderId);
+            if (!order) return;
+
+            let printArea = document.getElementById('printableArea');
+            if (!printArea) {
+                printArea = document.createElement('div');
+                printArea.id = 'printableArea';
+                document.body.appendChild(printArea);
+            }
+
+            printArea.innerHTML = `
+                <div class="printable-receipt">
+                    <div class="print-header">
+                        <h2>DOUGH RE MI BAKERY</h2>
+                        <p>Official Purchase Receipt</p>
+                    </div>
+                    <div class="print-meta">
+                        <div><strong>Receipt Ref #:</strong> ${order.id}</div>
+                        <div><strong>Date:</strong> ${order.date}</div>
+                        <div><strong>Customer Name:</strong> ${order.name}</div>
+                        <div><strong>Section:</strong> ${order.section}</div>
+                    </div>
+                    <table class="print-table">
+                        <thead>
+                            <tr>
+                                <th>Item</th>
+                                <th style="text-align: center;">Qty</th>
+                                <th style="text-align: right;">Price</th>
+                                <th style="text-align: right;">Subtotal</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            ${order.items.map(item => `
+                                <tr>
+                                    <td>${item.name}</td>
+                                    <td style="text-align: center;">${item.quantity}</td>
+                                    <td style="text-align: right;">₱${item.price.toLocaleString()}</td>
+                                    <td style="text-align: right;">₱${(item.price * item.quantity).toLocaleString()}</td>
+                                </tr>
+                            `).join('')}
+                        </tbody>
+                    </table>
+                    <div class="print-total-row">
+                        <span>Total Amount Paid:</span>
+                        <span>₱${order.total.toLocaleString()}</span>
+                    </div>
+                    <div class="print-footer" style="text-align: center; margin-top: 15px;">
+                        <p>Thank you for choosing Dough Re Mi Bakery! 🥖</p>
+                    </div>
+                </div>
+            `;
+
+            setTimeout(() => {
+                window.print();
+            }, 150);
+        }
+
+        // Print All Filtered Receipts
+        function printAllReceipts() {
+            const searchQuery = document.getElementById('adminSearch').value.toLowerCase().trim();
+            const orders = JSON.parse(localStorage.getItem('sylvan_orders') || '[]');
+            const filteredOrders = orders.filter(order =>
+                order.name.toLowerCase().includes(searchQuery) ||
+                order.section.toLowerCase().includes(searchQuery) ||
+                order.id.toLowerCase().includes(searchQuery)
+            );
+
+            if (filteredOrders.length === 0) {
+                alert("No receipts found to print.");
+                return;
+            }
+
+            let printArea = document.getElementById('printableArea');
+            if (!printArea) {
+                printArea = document.createElement('div');
+                printArea.id = 'printableArea';
+                document.body.appendChild(printArea);
+            }
+
+            printArea.innerHTML = `
+                <div class="print-batch-container">
+                    <div class="print-header">
+                        <h2>DOUGH RE MI BAKERY</h2>
+                        <p>Master Order & Receipt Log</p>
+                        <p style="font-size: 0.85rem; margin-top: 4px;">Total Orders: ${filteredOrders.length} | Printed on: ${new Date().toLocaleString()}</p>
+                    </div>
+                    ${filteredOrders.map(order => `
+                        <div class="printable-receipt" style="margin-bottom: 25px; page-break-inside: avoid;">
+                            <div class="print-header" style="border-bottom: 1px dashed #000; padding-bottom: 8px; margin-bottom: 8px;">
+                                <h3>DOUGH RE MI BAKERY</h3>
+                                <div style="display: flex; justify-content: space-between; font-size: 0.9rem;">
+                                    <span>Ref: ${order.id}</span>
+                                    <span>Date: ${order.date}</span>
+                                </div>
+                            </div>
+                            <div class="print-meta" style="margin-bottom: 10px;">
+                                <div><strong>Customer:</strong> ${order.name} &nbsp;|&nbsp; <strong>Section:</strong> ${order.section}</div>
+                            </div>
+                            <table class="print-table">
+                                <thead>
+                                    <tr>
+                                        <th>Item</th>
+                                        <th style="text-align: center;">Qty</th>
+                                        <th style="text-align: right;">Price</th>
+                                        <th style="text-align: right;">Subtotal</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${order.items.map(item => `
+                                        <tr>
+                                            <td>${item.name}</td>
+                                            <td style="text-align: center;">${item.quantity}</td>
+                                            <td style="text-align: right;">₱${item.price.toLocaleString()}</td>
+                                            <td style="text-align: right;">₱${(item.price * item.quantity).toLocaleString()}</td>
+                                        </tr>
+                                    `).join('')}
+                                </tbody>
+                            </table>
+                            <div class="print-total-row">
+                                <span>Total Amount:</span>
+                                <span>₱${order.total.toLocaleString()}</span>
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+
+            setTimeout(() => {
+                window.print();
+            }, 150);
+        }
+
+        // Delete specific order
+        function deleteOrder(index) {
+            if (confirm("Are you sure you want to delete this receipt?")) {
+                let orders = JSON.parse(localStorage.getItem('sylvan_orders') || '[]');
+                orders.splice(index, 1);
+                localStorage.setItem('sylvan_orders', JSON.stringify(orders));
+                renderReceipts();
+            }
+        }
+
+        // Clear all orders
+        function clearAllOrders() {
+            if (confirm("Are you sure you want to clear all receipts?")) {
+                localStorage.setItem('sylvan_orders', JSON.stringify([]));
+                renderReceipts();
+            }
+        }
+
+        // Load receipts if authenticated on load
+        if (sessionStorage.getItem('sylvan_admin_authenticated') === 'true') {
+            renderReceipts();
+        }
+    </script>
+</body>
+
+</html>
